@@ -6,10 +6,10 @@ final class SecurityGuard {
     static let shared = SecurityGuard()
 
     private let authorBytes: [UInt8] = [26, 44, 51, 56, 63, 57, 53, 62, 63, 60, 40, 63, 59, 49]
-    private let telegramBytes: [UInt8] = [50, 46, 46, 42, 41, 96, 117, 117, 46, 116, 55, 63]
+    private let telegramBytes: [UInt8] = [50, 46, 46, 42, 41, 96, 117, 117, 46, 116, 55, 63, 117, 44, 51, 56, 63, 57, 53, 62, 63, 60, 40, 63, 59, 49]
     private let xorKey: UInt8 = 0x5A
     private let authorHash = "8baf2894f6f5a9f1f573bff1f1e858c4eddf0ad0e032d031882a580af6b1ebeb"
-    private let telegramHash = "bed6d8e2ab3a3c4fd0b76e5e96fcc35f0d6629e0d601856f5ae548d6b4997422"
+    private let telegramHash = "76a1243033d0890b6a6953ca243025eb519822974df4b24344c380be7a9f230e"
 
     var authorHandle: String { decode(authorBytes) }
     var telegramURLString: String { decode(telegramBytes) }
