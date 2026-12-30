@@ -1,0 +1,35 @@
+name: BatteryLife
+options:
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+targets:
+  BatteryLife:
+    type: application
+    platform: iOS
+    sources:
+      - Localization.swift
+      - BatteryLifeApp.swift
+      - AnalyticsParser.swift
+      - SecurityGuard.swift
+      - ContentView.swift
+    settings:
+      base:
+        PRODUCT_NAME: BatteryLife
+        PRODUCT_BUNDLE_IDENTIFIER: com.khasanov.batterylife
+        INFOPLIST_FILE: Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: NO
+        DEVELOPMENT_TEAM: ""
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_EMIT_LOC_STRINGS: NO
+    scheme:
+      testTargets: []
+      gatherCoverageData: false
