@@ -194,4 +194,4 @@ final class AnalyticsParser: ObservableObject {
         components.day = Int(fileName[dayRange])
         return Calendar(identifier: .gregorian).date(from: components)
     }
-}
+ }
