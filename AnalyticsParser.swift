@@ -123,7 +123,7 @@ final class AnalyticsParser: ObservableObject {
         func int(_ key: String) -> Int? { data[key].map { Int($0.rounded()) } }
     }
 
-    private static func parseStream(at url: URL, progress: @escaping @Sendable (Double) -> Void) throws -> ExtractedValues {
+    nonisolated private static func parseStream(at url: URL, progress: @escaping @Sendable (Double) -> Void) throws -> ExtractedValues {
         let attributes = try FileManager.default.attributesOfItem(atPath: url.path)
         guard let fileSize = attributes[.size] as? NSNumber else { throw AnalyticsParserError.unreadable }
         guard fileSize.int64Value <= maximumFileSize else { throw AnalyticsParserError.fileTooLarge }
@@ -157,7 +157,7 @@ final class AnalyticsParser: ObservableObject {
         return extracted
     }
 
-    private static func consume(lineData: Data, patterns: [String: NSRegularExpression], values: inout ExtractedValues) {
+    nonisolated private static func consume(lineData: Data, patterns: [String: NSRegularExpression], values: inout ExtractedValues) {
         let line = String(decoding: lineData, as: UTF8.self)
         let range = NSRange(line.startIndex..<line.endIndex, in: line)
         for (key, expression) in patterns {
@@ -173,7 +173,7 @@ final class AnalyticsParser: ObservableObject {
         }
     }
 
-    private static func collectJSONNumbers(_ object: [String: Any], values: inout ExtractedValues) {
+    nonisolated private static func collectJSONNumbers(_ object: [String: Any], values: inout ExtractedValues) {
         for (key, rawValue) in object {
             if let number = rawValue as? NSNumber { values.set(key, number.doubleValue) }
             if let child = rawValue as? [String: Any] { collectJSONNumbers(child, values: &values) }
@@ -181,7 +181,7 @@ final class AnalyticsParser: ObservableObject {
         }
     }
 
-    private static func dateFromFileName(_ fileName: String) -> Date? {
+    nonisolated private static func dateFromFileName(_ fileName: String) -> Date? {
         let pattern = "(20\\d{2})[-_](\\d{2})[-_](\\d{2})"
         guard let regex = try? NSRegularExpression(pattern: pattern),
               let match = regex.firstMatch(in: fileName, range: NSRange(fileName.startIndex..<fileName.endIndex, in: fileName)),
