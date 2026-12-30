@@ -20,7 +20,7 @@ targets:
       - ContentView.swift
       - Assets.xcassets
     settings:
-      base
+      base:
         PRODUCT_NAME: BatteryLife
         PRODUCT_BUNDLE_IDENTIFIER: com.khasanov.batterylife
         INFOPLIST_FILE: Info.plist
