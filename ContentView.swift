@@ -53,9 +53,11 @@ struct ContentView: View {
             }
         }
         .ignoresSafeArea(edges: .bottom)
-        .fileImporter(isPresented: $importerPresented, allowedContentTypes: Self.acceptedTypes, allowsMultipleSelection: false) { result in
-            if case .success(let urls) = result, let url = urls.first { model.receiveFile(url) }
-            if case .failure = result { model.fileError = "parseError" }
+        .sheet(isPresented: $importerPresented) {
+            DocumentPicker { url in
+                model.receiveFile(url)
+            }
+            .ignoresSafeArea()
         }
         .onAppear {
             if let url = model.pendingFileURL, !parser.isParsing {
@@ -78,8 +80,36 @@ struct ContentView: View {
             Text(L10n.text(model.fileError ?? parser.errorKey ?? "parseError", language: language.language))
         }
     }
+}
 
-    private static var acceptedTypes: [UTType] { [.item] }
+private struct DocumentPicker: UIViewControllerRepresentable {
+    let onPick: (URL) -> Void
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(onPick: onPick)
+    }
+
+    func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.data, .content, .item], asCopy: true)
+        picker.allowsMultipleSelection = false
+        picker.delegate = context.coordinator
+        return picker
+    }
+
+    func updateUIViewController(_ uiViewController: UIDocumentPickerViewController, context: Context) {}
+
+    final class Coordinator: NSObject, UIDocumentPickerDelegate {
+        private let onPick: (URL) -> Void
+
+        init(onPick: @escaping (URL) -> Void) {
+            self.onPick = onPick
+        }
+
+        func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+            guard let url = urls.first else { return }
+            onPick(url)
+        }
+    }
 }
 
 private struct LanguageToggle: View {
