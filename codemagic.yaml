@@ -1,0 +1,29 @@
+workflows:
+  ios-unsigned-ipa:
+    name: Build BatteryLife IPA
+    max_build_duration: 15
+    environment:
+      xcode: latest
+    scripts:
+      - name: Generate Xcode project
+        script: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Build Unsigned .app
+        script: |
+          xcodebuild build \
+            -project BatteryLife.xcodeproj \
+            -scheme BatteryLife \
+            -sdk iphoneos \
+            -configuration Release \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CONFIGURATION_BUILD_DIR=$CM_BUILD_DIR/build
+      - name: Package .ipa
+        script: |
+          mkdir -p Payload
+          cp -r $CM_BUILD_DIR/build/BatteryLife.app Payload/
+          zip -r BatteryLife.ipa Payload
+    artifacts:
+      - BatteryLife.ipa
