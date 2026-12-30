@@ -56,9 +56,18 @@ struct ContentView: View {
             if case .success(let urls) = result, let url = urls.first { model.receiveFile(url) }
             if case .failure = result { model.fileError = "parseError" }
         }
+        .onAppear {
+            if let url = model.pendingFileURL, !parser.isParsing {
+                selectedTab = 1
+                parser.startParsing(url: url)
+                model.pendingFileURL = nil
+            }
+        }
         .onChange(of: model.pendingFileURL) { newURL in
             guard let newURL else { return }
+            selectedTab = 1
             parser.startParsing(url: newURL)
+            model.pendingFileURL = nil
         }
         .onChange(of: model.fileError) { value in showError = value != nil }
         .onChange(of: parser.errorKey) { value in showError = value != nil }
@@ -69,14 +78,7 @@ struct ContentView: View {
         }
     }
 
-    private static var acceptedTypes: [UTType] {
-        [
-            .data, .json, .plainText,
-            UTType(filenameExtension: "ips") ?? .data,
-            UTType(filenameExtension: "synced") ?? .data,
-            UTType(filenameExtension: "txt") ?? .plainText
-        ]
-    }
+    private static var acceptedTypes: [UTType] { [.item] }
 }
 
 private struct LanguageToggle: View {
