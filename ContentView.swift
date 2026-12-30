@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 import UIKit
 import UniformTypeIdentifiers
 
@@ -383,7 +384,7 @@ private struct CapacityBar: View {
         GeometryReader { proxy in
             ZStack(alignment: .leading) {
                 Capsule().fill(Color.white.opacity(0.08))
-                Capsule().fill(color.gradient).frame(width: proxy.size.width * CGFloat(min(max((value ?? 0) / (max ?? 1), 0), 1)))
+                Capsule().fill(color.gradient).frame(width: proxy.size.width * CGFloat(min(Swift.max((value ?? 0) / (max ?? 1), 0), 1)))
             }
         }.frame(height: 8)
     }
